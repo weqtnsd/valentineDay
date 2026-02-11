@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя Валентинка</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f7e6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 100;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .step { display: none; }
+        .active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #c2185b; transform: scale(1.05); }
+
+        .btn-gray { background: #ccc; color: #333; }
+
+        img { width: 100%; max-width: 200px; border-radius: 15px; margin: 15px 0; }
+
+        .heart {
+            position: fixed;
+            top: -20px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="step1" class="step active">
+            <div style="font-size: 50px;">💌</div>
+            <p>Привет! У меня для тебя письмо...</p> <button onclick="next(2)">Далее →</button>
+        </div>
+
+        <div id="step2" class="step">
+            <p>Хочешь открыть? *(- u -)*</p> <img src="https://i.pinimg.com/736x/ea/3a/bf/ea3abfc870d04ded3a64d6833e4dbc94.jpg">
+            <div class="button-group">
+                <button onclick="next(5)">Открыть</button>
+                <button class="btn-gray" onclick="next(3)">Не-а</button> </div>
+        </div>
+
+        <div id="step3" class="step">
+            <p>Ну пожалуйста... ><</p> <button onclick="next(4)">Еще раз..?</button>
+        </div>
+
+        <div id="step4" class="step">
+            <p>Теперь-то откроешь? 😊</p> <button onclick="next(5)">Да!</button>
+        </div>
+
+        <div id="step5" class="step">
+            <h3>С Днём Святого Валентина!</h3> <img src="https://i.pinimg.com/736x/a5/38/88/a5388836c3aa7bfbeba8102207b46b27.jpg">
+            <p>Нажми ещё разок!! ^ ω ^ </p>
+            <button onclick="next(6)">Далее!!</button>
+        </div>
+
+        <div id="step6" class="step">
+            <h2 style="color: #e91e63;">❤️ С днем святого Валентина! ❤️</h2> <div style="background: #fff0f5; padding: 15px; border-radius: 15px;">
+                <p>💖Я очень рад тому что знаком с тобой, пожалуйста сияй так же ярко как никогда! А я всегда буду рядом в любое для тебя время💖</p> </div>
+        </div>
+    </div>
+
+    <script>
+        function next(stepId) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + stepId).classList.add('active');
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Твой список рандомных смайликов
+            const hearts = ["🩷","❤️","💝","💘","💕","💞","💓","💗","💖","🎀","✨"];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Сердечки теперь летают по всему экрану
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 250); // Частота появления смайликов
+    </script>
+</body>
+</html>
